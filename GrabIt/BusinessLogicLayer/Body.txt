@@ -1,0 +1,10 @@
+﻿<html>
+<body>
+<header style='width:100%;heigth:200px;'>
+<img src='https://allaussiehiphop.files.wordpress.com/2014/05/grabit-logo-final.jpg' width='70%'/>
+</header>
+<section style='width:100%;height:300px'>
+ Dear #Name#<br/><strong> #msg#</strong><br/>Visi Our Website <a href="http://localhost:22462/Visitor/index.aspx">Here</a>
+</section>
+</body>
+</html>

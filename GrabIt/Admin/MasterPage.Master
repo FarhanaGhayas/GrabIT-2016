@@ -1,0 +1,438 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="GrabIt.Admin.MasterPage" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+     <meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+<title>Grab IT - Classified Website</title>
+ 
+<link rel="stylesheet" type="text/css" href="assets/css/bootstrap/bootstrap.min.css"/>
+ 
+<script src="assets/js/demo-rtl.js"></script>
+ 
+ 
+<link rel="stylesheet" type="text/css" href="assets/css/libs/font-awesome.css"/>
+<link rel="stylesheet" type="text/css" href="assets/css/libs/nanoscroller.css"/>
+ 
+<link rel="stylesheet" type="text/css" href="assets/css/compiled/theme_styles.css"/>
+ 
+<link rel="stylesheet" href="assets/css/libs/daterangepicker.css" type="text/css"/>
+<link rel="stylesheet" href="assets/css/libs/jquery-jvectormap-1.2.2.css" type="text/css"/>
+<link rel="stylesheet" href="assets/css/libs/weather-icons.css" type="text/css"/>
+<link rel="stylesheet" href="assets/css/libs/morris.css" type="text/css"/>
+<link type="image/x-icon" href="favicon.png" rel="shortcut icon"/>
+ 
+<link href='http://fonts.googleapis.com/css?family=Open+Sans:400,600,700,300' rel='stylesheet' type='text/css'>
+  
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <%--<asp:ScriptManager ID="ScriptManager2" runat="server"></asp:ScriptManager>--%>
+    <asp:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></asp:ToolkitScriptManager>
+ 
+    
+     <!-- Header-->
+   <header class="navbar" id="header-navbar">
+<div class="container">
+<a href="index-2.html" id="logo" class="navbar-brand">
+<img src="../images/grabit-logo.png" alt="" class="normal-logo logo-white"/>
+<img src="img/logo-black.png" alt="" class="normal-logo logo-black"/>
+<img src="img/logo-small.png" alt="" class="small-logo hidden-xs hidden-sm hidden"/>
+</a>
+<div class="clearfix">
+<button class="navbar-toggle" data-target=".navbar-ex1-collapse" data-toggle="collapse" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="fa fa-bars"></span>
+</button>
+<div class="nav-no-collapse navbar-left pull-left hidden-sm hidden-xs">
+<ul class="nav navbar-nav pull-left">
+<li>
+<a class="btn" id="make-small-nav">
+<i class="fa fa-bars"></i>
+</a>
+</li>
+</ul>
+</div>
+<div class="nav-no-collapse pull-right" id="header-nav">
+<ul class="nav navbar-nav pull-right">
+<li class="mobile-search">
+<a class="btn">
+<i class="fa fa-search"></i>
+</a>
+<div class="drowdown-search">
+
+<div class="form-group">
+<input type="text" class="form-control" placeholder="Search..."/>
+<i class="fa fa-search nav-search-icon"></i>
+</div>
+
+</div>
+</li>
+
+
+
+
+<li class="dropdown hidden-xs">
+<a class="btn dropdown-toggle" data-toggle="dropdown">
+<i class="fa fa-bell"></i>
+<span class="count">8</span>
+</a>
+<ul class="dropdown-menu notifications-list">
+<li class="pointer">
+<div class="pointer-inner">
+<div class="arrow"></div>
+</div>
+</li>
+<li class="item-header">You have <asp:Literal ID="lt_notifyCount" runat="server"></asp:Literal>6 new notifications</li>
+
+<li class="item">
+<a href="Ads.aspx?duration=cmplt">
+<i class="fa fa-comment"></i>
+<span class="content">Package Duration has been completed</span>
+<span class="time"><i class="fa fa-clock-o"></i>13 min.</span>
+</a>
+</li>
+<li class="item">
+<a href="Pending Ad Requests.aspx">
+<i class="fa fa-plus"></i>
+<span class="content">New Orders Need Approval</span>
+<span class="time"><i class="fa fa-clock-o"></i>13 min.</span>
+</a>
+</li>
+
+<li class="item">
+<a href="Ads.aspx?duration=abtToCmplt">
+<i class="fa fa-eye"></i>
+<span class="content">Packages About to Expire</span>
+<span class="time"><i class="fa fa-clock-o"></i>13 min.</span>
+</a>
+</li>
+<li class="item-footer">
+<a href="#">
+View all notifications
+</a>
+</li>
+</ul>
+</li>
+
+<li class="dropdown hidden-xs">
+<a class="btn dropdown-toggle" data-toggle="dropdown">
+<i class="fa fa-envelope-o"></i>
+<span class="count">16</span>
+</a>
+<ul class="dropdown-menu notifications-list messages-list">
+<li class="pointer">
+<div class="pointer-inner">
+<div class="arrow"></div>
+</div>
+</li>
+
+    <asp:Repeater ID="rpr_customerissues" runat="server">
+        <ItemTemplate>
+            <li class="item">
+                <a href="#">
+                <img src="img/samples/messages-photo-2.png" alt=""/>
+                <span class="content">
+                <span class="content-headline">
+                   <asp:Literal ID="lt_name" runat="server"></asp:Literal>
+                </span>
+                <span class="content-text">
+                    <asp:Literal ID="lt_msg" runat="server"></asp:Literal>
+                </span>
+                </span>
+                <span class="time"><i class="fa fa-clock-o">
+                    <asp:Literal ID="lt_time" runat="server"></asp:Literal></i></span>
+                </a>
+            </li>
+        </ItemTemplate>
+    </asp:Repeater>
+<%--<li class="item first-item">
+<a href="#">
+<img src="img/samples/messages-photo-1.png" alt=""/>
+<span class="content">
+<span class="content-headline">
+George Clooney
+</span>
+<span class="content-text">
+Look, just because I don't be givin' no man a foot massage don't make it
+right for Marsellus to throw...
+</span>
+</span>
+<span class="time"><i class="fa fa-clock-o"></i>13 min.</span>
+</a>
+</li>
+
+<li class="item">
+<a href="#">
+<img src="img/samples/messages-photo-3.png" alt=""/>
+<span class="content">
+<span class="content-headline">
+Robert Downey Jr.
+</span>
+<span class="content-text">
+Look, just because I don't be givin' no man a foot massage don't make it
+right for Marsellus to throw...
+</span>
+</span>
+<span class="time"><i class="fa fa-clock-o"></i>13 min.</span>
+</a>
+</li>--%>
+<li class="item-footer">
+<a href="CustomerIssues.aspx">
+View all messages
+</a>
+</li>
+</ul>
+</li>
+<li class="dropdown profile-dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+<img src="img/samples/scarlet-159.png" alt=""/>
+<span class="hidden-xs">Farhana</span> <b class="caret"></b>
+</a>
+<ul class="dropdown-menu">
+<li><a href="UserDetails.aspx?log_ID=13"><i class="fa fa-user"></i>Profile</a></li>
+<li><a href="#"><i class="fa fa-cog"></i>Settings</a></li>
+<%--<li><a href="#"><i class="fa fa-envelope-o"></i>Messages</a></li>--%>
+<li><asp:LinkButton class="fa fa-power-off" ID="LinkButton1" OnClick="lnk_LogOut_Click" runat="server" Text="Logout"></asp:LinkButton></li>
+</ul>
+</li>
+
+</ul>
+</div>
+</div>
+</div>
+</header>
+
+
+<div class="row">
+    <!--Contenrt Left Part-->
+    <div id="nav-col">
+        <section id="col-left" class="col-left-nano">
+        
+        <div id="col-left-inner" class="col-left-nano-content">
+        <div id="user-left-box" class="clearfix hidden-sm hidden-xs dropdown profile2-dropdown">
+        <img alt="" src="img/samples/scarlet-159.png"/>
+        <div class="user-box">
+        <span class="name">
+        <a href="DashBoard.aspx" class="dropdown-toggle" data-toggle="dropdown">
+        Farhana
+        <i class="fa fa-angle-down"></i>
+        </a>
+        <ul class="dropdown-menu">
+        <li><a href="UserDetails.aspx?log_ID=13"><i class="fa fa-user"></i>Profile</a></li>
+        <li><a href="#"><i class="fa fa-cog"></i>Settings</a></li>
+        <li><a href="#"><i class="fa fa-envelope-o"></i>Messages</a></li>
+        <li><asp:LinkButton class="fa fa-power-off" ID="lnk_LogOut" OnClick="lnk_LogOut_Click" runat="server" Text="Logout"></asp:LinkButton></li>
+        </ul>
+        </span>
+        <span class="status">
+        <i class="fa fa-circle"></i> Online
+        </span>
+        </div>
+        </div>
+
+
+        <div class="collapse navbar-collapse navbar-ex1-collapse" id="sidebar-nav">
+        <ul class="nav nav-pills nav-stacked">
+        <li class="nav-header nav-header-first hidden-sm hidden-xs">
+        Navigation
+        </li>
+        <li class="active">
+        <a href="DashBoard.aspx">
+        <i class="fa fa-dashboard"></i>
+        <span>Dashboard</span>
+        <span class="label label-primary label-circle pull-right">23</span>
+        </a>
+        </li>
+        <li>
+        <a href="#" class="dropdown-toggle">
+        <i class="fa fa-table"></i>
+        <span>Functionalities</span>
+        <i class="fa fa-angle-right drop-icon"></i>
+        </a>
+        <ul class="submenu">
+        <li>
+        <a href="Users.aspx">
+        Users
+        </a>
+        
+        </li>
+        <li>
+        <a href="Companies.aspx">
+        Companies
+        </a>
+        
+        </li>
+       <li>
+        <a href="Ads.aspx">
+        Ads
+        </a>
+        
+        </li>
+        <li>
+        <a href="Pending Ad Requests.aspx">
+        Pending Ads
+        </a>
+        
+        </li>
+        <li>
+       <a href="AddLocation.aspx">
+        Location
+        </a>
+        </li>
+        </ul>
+        </li>
+
+
+        </ul>
+        </div>
+    </div>
+    </section>
+
+
+        <div id="nav-col-submenu"></div>
+    </div>
+
+    <!--Contenrt Right Part-->
+    <div id="content-wrapper">
+        <div class="row">
+
+
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+
+
+
+
+        </div>
+    </div>
+        
+</div>
+    
+
+
+
+    <!-- Configuration Tool -->
+    <div id="config-tool" class="closed">
+<a id="config-tool-cog">
+<i class="fa fa-cog"></i>
+</a>
+<div id="config-tool-options">
+<h4>Layout Options</h4>
+<ul>
+<li>
+<div class="checkbox-nice">
+<input type="checkbox" id="config-fixed-header"/>
+<label for="config-fixed-header">
+Fixed Header
+</label>
+</div>
+</li>
+<li>
+<div class="checkbox-nice">
+<input type="checkbox" id="config-fixed-sidebar"/>
+<label for="config-fixed-sidebar">
+Fixed Left Menu
+</label>
+</div>
+</li>
+<li>
+<div class="checkbox-nice">
+<input type="checkbox" id="config-fixed-footer"/>
+<label for="config-fixed-footer">
+Fixed Footer
+</label>
+</div>
+</li>
+<li>
+<div class="checkbox-nice">
+<input type="checkbox" id="config-boxed-layout"/>
+<label for="config-boxed-layout">
+Boxed Layout
+</label>
+</div>
+</li>
+<li>
+<div class="checkbox-nice">
+<input type="checkbox" id="config-rtl-layout"/>
+<label for="config-rtl-layout">
+Right-to-Left
+</label>
+</div>
+</li>
+</ul>
+<br/>
+<h4>Skin Color</h4>
+<ul id="skin-colors" class="clearfix">
+<li>
+<a class="skin-changer" data-skin="theme-navyBlue" data-toggle="tooltip" title="Navy Blue" style="background-color: #34495e;">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-white" data-toggle="tooltip" title="White/Green" style="background-color: #2ecc71;">
+</a>
+</li>
+<li>
+<a class="skin-changer blue-gradient" data-skin="theme-blue-gradient" data-toggle="tooltip" title="Gradient">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-greenSea" data-toggle="tooltip" title="Green Sea" style="background-color: #6ff3ad;">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-amethyst" data-toggle="tooltip" title="Amethyst" style="background-color: #9b59b6;">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-blue" data-toggle="tooltip" title="Blue" style="background-color: #7FC8BA;">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-red" data-toggle="tooltip" title="Red" style="background-color: #e74c3c;">
+</a>
+</li>
+<li>
+<a class="skin-changer" data-skin="theme-whbl" data-toggle="tooltip" title="White/Blue" style="background-color: #1ABC9C;">
+</a>
+</li>
+</ul>
+</div>
+</div>
+
+    <script src="assets/js/demo-skin-changer.js"></script>  
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/bootstrap.js"></script>
+<script src="assets/js/jquery.nanoscroller.min.js"></script>
+<script src="assets/js/demo.js"></script>  
+
+<script src="assets/js/jquery.scrollTo.min.js"></script>
+<script src="assets/js/jquery.slimscroll.min.js"></script> 
+<script src="assets/js/moment.min.js"></script>
+<script src="assets/js/jquery-jvectormap-1.2.2.min.js"></script>
+<script src="assets/js/jquery-jvectormap-world-merc-en.js"></script>
+<script src="assets/js/gdp-data.js"></script>
+<script src="assets/js/flot/jquery.flot.min.js"></script>
+<script src="assets/js/flot/jquery.flot.resize.min.js"></script>
+<script src="assets/js/flot/jquery.flot.time.min.js"></script>
+<script src="assets/js/flot/jquery.flot.threshold.js"></script>
+<script src="assets/js/flot/jquery.flot.axislabels.js"></script>
+<script src="assets/js/jquery.sparkline.min.js"></script>
+<script src="assets/js/skycons.js"></script>
+
+<script src="assets/js/raphael-min.js"></script>
+<script src="assets/js/morris.js"></script>
+<script src="assets/js/scripts.js"></script>
+<script src="assets/js/pace.min.js"></script>
+        
+    </form>
+</body>
+</html>

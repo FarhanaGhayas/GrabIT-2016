@@ -1,0 +1,140 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPagePanel.master.cs" Inherits="GrabIt.Visitor.MasterPagePanel" %>
+<%@ Register Src="~/Visitor/CustomControls/Header.ascx" TagName="Header" TagPrefix="CC" %>
+<%@ Register Src="~/Visitor/CustomControls/Footer.ascx" TagName="Footer" TagPrefix="CC" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ 
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/apple-touch-icon-144-precomposed.png"/>
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/apple-touch-icon-114-precomposed.png"/>
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/apple-touch-icon-72-precomposed.png"/>
+<link rel="apple-touch-icon-precomposed" href="ico/apple-touch-icon-57-precomposed.html"/>
+<link rel="shortcut icon" href="assets/ico/favicon.png"/>
+<title>Grab IT - Classified Website</title>
+ 
+<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+ 
+<link href="assets/css/style.css" rel="stylesheet"/>
+ 
+<link href="assets/css/owl.carousel.css" rel="stylesheet"/>
+<link href="assets/css/owl.theme.css" rel="stylesheet"/>
+ 
+ 
+<!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+<![endif]-->
+ 
+<script>
+    paceOptions = {
+        elements: true
+    };
+</script>
+<script src="assets/js/pace.min.js"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+ </head>
+    <body>
+	
+  <form id="form1" runat="server">
+                <asp:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></asp:ToolkitScriptManager>
+<div id="wrapper">
+<div class="header">
+<nav class="navbar navbar-site navbar-default" role="navigation">
+<div class="container">
+<div class="navbar-header">
+<button data-target=".navbar-collapse" data-toggle="collapse" class="navbar-toggle" type="button"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+<a href="index.aspx" class="navbar-brand logo logo-title">
+ 
+  
+<span class="logo-icon">
+<img src="../images/hand.png" /> </span> GrabIt<span>CLASSIFIED </span> 
+</a> </div>
+<div class="navbar-collapse collapse">
+<ul class="nav navbar-nav navbar-right">
+<li>
+    <asp:LinkButton ID="lnk_Signout" OnClick="lnk_Signout_Click" runat="server"><i class="glyphicon glyphicon-off"></i> Signout</asp:LinkButton> </li>
+<li class="dropdown"> <a href="#" class="dropdown-toggle" data-toggle="dropdown"> <span>
+    <asp:Literal ID="lt_user" runat="server"></asp:Literal></span> <i class="icon-user fa"></i> <i class=" icon-down-open-big fa"></i></a>
+<ul class="dropdown-menu user-menu">
+<li class="active"><a href="UserPanel.aspx"><i class="icon-home"></i> Personal Home </a></li>
+<li><a href="MyAds.aspx"><i class="icon-th-thumb"></i> My ads </a></li>
+<li><a href="CancelledRequests.aspx"><i class="icon-star-circled"></i> Cancelled Ads </a></li>
+<li><a href="BuyerQueries.aspx"><i class="icon-folder-close"></i> Buyer Queries</a></li>
+<li><a href="PendingApproval.aspx"><i class="icon-hourglass"></i> Pending approval </a></li>
+<li><a href="#"><i class=" icon-money "></i> Payment history </a></li>
+</ul>
+</li>
+<li class="postadd"><a class="btn btn-block   btn-border btn-post btn-danger" href="AdPost.aspx">Post your Ad</a></li>
+</ul>
+</div>
+ 
+</div>
+ 
+</nav>
+</div>
+ 
+<div class="main-container">
+<div class="container">
+<div class="row">
+<div class="col-sm-3 page-sidebar">
+<aside>
+<div class="inner-box">
+<div class="user-panel-sidebar">
+<div class="collapse-box">
+<h5 class="collapse-title no-border"> My Classified <a href="#MyClassified" data-toggle="collapse" class="pull-right"><i class="fa fa-angle-down"></i></a></h5>
+<div class="panel-collapse collapse in" id="MyClassified">
+<ul class="acc-list">
+<li><a class="active" href="UserPanel.aspx"><i class="icon-home"></i> Personal Home </a></li>
+</ul>
+</div>
+</div>
+
+    <asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder>
+ 
+<%--<div class="collapse-box">
+<h5 class="collapse-title"> Terminate Account <a href="#TerminateAccount" data-toggle="collapse" class="pull-right"><i class="fa fa-angle-down"></i></a></h5>
+<div class="panel-collapse collapse in" id="TerminateAccount">
+<ul class="acc-list">
+<li><a href="account-close.html"><i class="icon-cancel-circled "></i> Close account </a></li>
+</ul>
+</div>
+</div>--%>
+ 
+</div>
+</div>
+ 
+</aside>
+</div>
+
+
+
+
+
+
+
+   
+    <div>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+    </div>
+   
+
+    </div>
+   
+    </div>
+    </div>
+    
+
+ <CC:Footer ID="Footer1" runat="server" />
+</div>
+ 
+  </form>
+
+</body>
+</html>

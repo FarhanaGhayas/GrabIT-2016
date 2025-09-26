@@ -1,0 +1,1 @@
+ad catid column in view

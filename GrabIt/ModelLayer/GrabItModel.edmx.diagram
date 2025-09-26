@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="958a88aceb6a44b9a42842a0a6f625e3" Name="Diagram1" ZoomLevel="94">
+        <EntityTypeShape EntityType="GrabItModel.tblAdImage" Width="1.5" PointX="5.25" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblAd" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblCity" Width="1.5" PointX="1.5" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblCompRegistration" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblCountry" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblFavList" Width="1.5" PointX="6" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblPricing" Width="1.5" PointX="0.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblRole" Width="1.5" PointX="1.5" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblTwtUser" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.tblUser" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.vw_AdCompleteDetails" Width="1.5" PointX="7.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.vw_fvtads" Width="1.5" PointX="9.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.vw_SelectAdWithImage" Width="1.5" PointX="10.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrabItModel.vw_UserWithCompanies" Width="1.5" PointX="11.75" PointY="8.75" IsExpanded="true" />
+        <AssociationConnector Association="GrabItModel.FK_tblAdImages_tblAds" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblAds_tbl_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblAds_tblPricing" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblAds_tblUser" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblFavList_tblCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblLogin_tblCity" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblFavList_tblTwtUser" ManuallyRouted="false" />
+        <AssociationConnector Association="GrabItModel.FK_tblLogin_tblRole" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="GrabItModel.tblMailBox" Width="1.5" PointX="8.4850532172643831" PointY="3.49005820019639" />
+        <AssociationConnector Association="GrabItModel.FK_tblMailBox_tblAds" />
+        <AssociationConnector Association="GrabItModel.FK_tblMailBox_tblTwtUser" />
+        <EntityTypeShape EntityType="GrabItModel.vw_MailboxDetails" Width="1.5" PointX="6.6378230595206009" PointY="24.608696710601773" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

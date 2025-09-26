@@ -1,0 +1,1401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GrabItModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityContainer Name="GrabItModelStoreContainer">
+          <EntitySet Name="tblAdImages" EntityType="GrabItModel.Store.tblAdImages" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblAds" EntityType="GrabItModel.Store.tblAds" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblCategory" EntityType="GrabItModel.Store.tblCategory" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblCity" EntityType="GrabItModel.Store.tblCity" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblCompRegistration" EntityType="GrabItModel.Store.tblCompRegistration" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblCountry" EntityType="GrabItModel.Store.tblCountry" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblFavList" EntityType="GrabItModel.Store.tblFavList" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblMailBox" EntityType="GrabItModel.Store.tblMailBox" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblPricing" EntityType="GrabItModel.Store.tblPricing" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblRole" EntityType="GrabItModel.Store.tblRole" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblTwtUser" EntityType="GrabItModel.Store.tblTwtUser" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="tblUser" EntityType="GrabItModel.Store.tblUser" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="vw_AdCompleteDetails" EntityType="GrabItModel.Store.vw_AdCompleteDetails" store:Type="Views" store:Schema="dbo" store:Name="vw_AdCompleteDetails">
+            <DefiningQuery>SELECT 
+      [vw_AdCompleteDetails].[cat_ID] AS [cat_ID], 
+      [vw_AdCompleteDetails].[cat_Name] AS [cat_Name], 
+      [vw_AdCompleteDetails].[cat_Image] AS [cat_Image], 
+      [vw_AdCompleteDetails].[pr_ID] AS [pr_ID], 
+      [vw_AdCompleteDetails].[pr_days] AS [pr_days], 
+      [vw_AdCompleteDetails].[pr_price] AS [pr_price], 
+      [vw_AdCompleteDetails].[status] AS [status], 
+      [vw_AdCompleteDetails].[cond] AS [cond], 
+      [vw_AdCompleteDetails].[quan] AS [quan], 
+      [vw_AdCompleteDetails].[ad_price] AS [ad_price], 
+      [vw_AdCompleteDetails].[ad_desc] AS [ad_desc], 
+      [vw_AdCompleteDetails].[ProName] AS [ProName], 
+      [vw_AdCompleteDetails].[ad_ID] AS [ad_ID], 
+      [vw_AdCompleteDetails].[cmp_Name] AS [cmp_Name], 
+      [vw_AdCompleteDetails].[cmp_ID] AS [cmp_ID], 
+      [vw_AdCompleteDetails].[log_ID] AS [log_ID], 
+      [vw_AdCompleteDetails].[FirstName] AS [FirstName], 
+      [vw_AdCompleteDetails].[LastName] AS [LastName], 
+      [vw_AdCompleteDetails].[Phone] AS [Phone], 
+      [vw_AdCompleteDetails].[log_email] AS [log_email], 
+      [vw_AdCompleteDetails].[date] AS [date]
+      FROM [dbo].[vw_AdCompleteDetails] AS [vw_AdCompleteDetails]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_fvtads" EntityType="GrabItModel.Store.vw_fvtads" store:Type="Views" store:Schema="dbo" store:Name="vw_fvtads">
+            <DefiningQuery>SELECT 
+      [vw_fvtads].[twt_ID] AS [twt_ID], 
+      [vw_fvtads].[ad_ID] AS [ad_ID], 
+      [vw_fvtads].[ad_ProductName] AS [ad_ProductName], 
+      [vw_fvtads].[ad_desc] AS [ad_desc], 
+      [vw_fvtads].[ad_price] AS [ad_price], 
+      [vw_fvtads].[ad_quan] AS [ad_quan], 
+      [vw_fvtads].[catID] AS [catID], 
+      [vw_fvtads].[ad_condition] AS [ad_condition], 
+      [vw_fvtads].[logID] AS [logID], 
+      [vw_fvtads].[pr_id] AS [pr_id], 
+      [vw_fvtads].[status] AS [status]
+      FROM [dbo].[vw_fvtads] AS [vw_fvtads]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_MailboxDetails" EntityType="GrabItModel.Store.vw_MailboxDetails" store:Type="Views" store:Schema="dbo" store:Name="vw_MailboxDetails">
+            <DefiningQuery>SELECT 
+      [vw_MailboxDetails].[ad_ID] AS [ad_ID], 
+      [vw_MailboxDetails].[ad_ProductName] AS [ad_ProductName], 
+      [vw_MailboxDetails].[ad_desc] AS [ad_desc], 
+      [vw_MailboxDetails].[ad_price] AS [ad_price], 
+      [vw_MailboxDetails].[ad_quan] AS [ad_quan], 
+      [vw_MailboxDetails].[ad_condition] AS [ad_condition], 
+      [vw_MailboxDetails].[status] AS [status], 
+      [vw_MailboxDetails].[cat_Name] AS [cat_Name], 
+      [vw_MailboxDetails].[mail_ID] AS [mail_ID], 
+      [vw_MailboxDetails].[subject] AS [subject], 
+      [vw_MailboxDetails].[body] AS [body], 
+      [vw_MailboxDetails].[recipient] AS [recipient], 
+      [vw_MailboxDetails].[userID] AS [userID], 
+      [vw_MailboxDetails].[date] AS [date], 
+      [vw_MailboxDetails].[time] AS [time], 
+      [vw_MailboxDetails].[adid] AS [adid], 
+      [vw_MailboxDetails].[twt_Name] AS [twt_Name], 
+      [vw_MailboxDetails].[FirstName] AS [FirstName], 
+      [vw_MailboxDetails].[LastName] AS [LastName], 
+      [vw_MailboxDetails].[log_ID] AS [log_ID], 
+      [vw_MailboxDetails].[twt_ID] AS [twt_ID], 
+      [vw_MailboxDetails].[cat_ID] AS [cat_ID]
+      FROM [dbo].[vw_MailboxDetails] AS [vw_MailboxDetails]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_SelectAdWithImage" EntityType="GrabItModel.Store.vw_SelectAdWithImage" store:Type="Views" store:Schema="dbo" store:Name="vw_SelectAdWithImage">
+            <DefiningQuery>SELECT 
+      [vw_SelectAdWithImage].[ad_ID] AS [ad_ID], 
+      [vw_SelectAdWithImage].[ad_ProductName] AS [ad_ProductName], 
+      [vw_SelectAdWithImage].[ad_desc] AS [ad_desc], 
+      [vw_SelectAdWithImage].[ad_price] AS [ad_price], 
+      [vw_SelectAdWithImage].[ad_quan] AS [ad_quan], 
+      [vw_SelectAdWithImage].[ad_condition] AS [ad_condition], 
+      [vw_SelectAdWithImage].[logID] AS [logID], 
+      [vw_SelectAdWithImage].[img_ID] AS [img_ID], 
+      [vw_SelectAdWithImage].[img_Name] AS [img_Name], 
+      [vw_SelectAdWithImage].[adID] AS [adID], 
+      [vw_SelectAdWithImage].[cat_Name] AS [cat_Name], 
+      [vw_SelectAdWithImage].[catID] AS [catID], 
+      [vw_SelectAdWithImage].[pr_days] AS [pr_days], 
+      [vw_SelectAdWithImage].[pr_price] AS [pr_price], 
+      [vw_SelectAdWithImage].[status] AS [status], 
+      [vw_SelectAdWithImage].[pr_ID] AS [pr_ID]
+      FROM [dbo].[vw_SelectAdWithImage] AS [vw_SelectAdWithImage]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_UserWithCompanies" EntityType="GrabItModel.Store.vw_UserWithCompanies" store:Type="Views" store:Schema="dbo" store:Name="vw_UserWithCompanies">
+            <DefiningQuery>SELECT 
+      [vw_UserWithCompanies].[cmp_ID] AS [cmp_ID], 
+      [vw_UserWithCompanies].[cmp_Name] AS [cmp_Name], 
+      [vw_UserWithCompanies].[cmp_CEO] AS [cmp_CEO], 
+      [vw_UserWithCompanies].[cmp_HRHead] AS [cmp_HRHead], 
+      [vw_UserWithCompanies].[cmp_CEO_NIC] AS [cmp_CEO_NIC], 
+      [vw_UserWithCompanies].[cmp_Designation] AS [cmp_Designation], 
+      [vw_UserWithCompanies].[cmp_Website] AS [cmp_Website], 
+      [vw_UserWithCompanies].[cmp_NoOFOfc] AS [cmp_NoOFOfc], 
+      [vw_UserWithCompanies].[cmp_Phone] AS [cmp_Phone], 
+      [vw_UserWithCompanies].[cmp_OperatingSince] AS [cmp_OperatingSince], 
+      [vw_UserWithCompanies].[cmp_Address] AS [cmp_Address], 
+      [vw_UserWithCompanies].[log_ID] AS [log_ID], 
+      [vw_UserWithCompanies].[log_email] AS [log_email], 
+      [vw_UserWithCompanies].[log_pass] AS [log_pass], 
+      [vw_UserWithCompanies].[roleID] AS [roleID], 
+      [vw_UserWithCompanies].[FirstName] AS [FirstName], 
+      [vw_UserWithCompanies].[LastName] AS [LastName], 
+      [vw_UserWithCompanies].[Gender] AS [Gender], 
+      [vw_UserWithCompanies].[Phone] AS [Phone], 
+      [vw_UserWithCompanies].[cityID] AS [cityID], 
+      [vw_UserWithCompanies].[city_ID] AS [city_ID], 
+      [vw_UserWithCompanies].[city_name] AS [city_name], 
+      [vw_UserWithCompanies].[cntryName] AS [cntryName]
+      FROM [dbo].[vw_UserWithCompanies] AS [vw_UserWithCompanies]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_tblAdImages_tblAds" Association="GrabItModel.Store.FK_tblAdImages_tblAds">
+            <End Role="tblAds" EntitySet="tblAds" />
+            <End Role="tblAdImages" EntitySet="tblAdImages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tbl_Category" Association="GrabItModel.Store.FK_tblAds_tbl_Category">
+            <End Role="tblCategory" EntitySet="tblCategory" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tblPricing" Association="GrabItModel.Store.FK_tblAds_tblPricing">
+            <End Role="tblPricing" EntitySet="tblPricing" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tblUser" Association="GrabItModel.Store.FK_tblAds_tblUser">
+            <End Role="tblUser" EntitySet="tblUser" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFavList_tblCategory" Association="GrabItModel.Store.FK_tblFavList_tblCategory">
+            <End Role="tblCategory" EntitySet="tblCategory" />
+            <End Role="tblFavList" EntitySet="tblFavList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFavList_tblTwtUser" Association="GrabItModel.Store.FK_tblFavList_tblTwtUser">
+            <End Role="tblTwtUser" EntitySet="tblTwtUser" />
+            <End Role="tblFavList" EntitySet="tblFavList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblLogin_tblCity" Association="GrabItModel.Store.FK_tblLogin_tblCity">
+            <End Role="tblCity" EntitySet="tblCity" />
+            <End Role="tblUser" EntitySet="tblUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblLogin_tblRole" Association="GrabItModel.Store.FK_tblLogin_tblRole">
+            <End Role="tblRole" EntitySet="tblRole" />
+            <End Role="tblUser" EntitySet="tblUser" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblMailBox_tblAds" Association="GrabItModel.Store.FK_tblMailBox_tblAds">
+            <End Role="tblAds" EntitySet="tblAds" />
+            <End Role="tblMailBox" EntitySet="tblMailBox" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblMailBox_tblTwtUser" Association="GrabItModel.Store.FK_tblMailBox_tblTwtUser">
+            <End Role="tblTwtUser" EntitySet="tblTwtUser" />
+            <End Role="tblMailBox" EntitySet="tblMailBox" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="tblAdImages">
+          <Key>
+            <PropertyRef Name="img_ID" />
+          </Key>
+          <Property Name="img_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="img_Name" Type="varchar" MaxLength="50" />
+          <Property Name="adID" Type="int" />
+        </EntityType>
+        <EntityType Name="tblAds">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+          </Key>
+          <Property Name="ad_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ad_ProductName" Type="varchar" MaxLength="50" />
+          <Property Name="ad_desc" Type="varchar(max)" />
+          <Property Name="ad_price" Type="varchar" MaxLength="50" />
+          <Property Name="ad_quan" Type="varchar" MaxLength="50" />
+          <Property Name="catID" Type="int" />
+          <Property Name="ad_condition" Type="varchar" MaxLength="50" />
+          <Property Name="logID" Type="int" />
+          <Property Name="pr_id" Type="int" />
+          <Property Name="status" Type="varchar" MaxLength="50" />
+          <Property Name="date" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="tblCategory">
+          <Key>
+            <PropertyRef Name="cat_ID" />
+          </Key>
+          <Property Name="cat_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="cat_Name" Type="varchar" MaxLength="50" />
+          <Property Name="cat_Image" Type="varchar" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="tblCity">
+          <Key>
+            <PropertyRef Name="city_ID" />
+          </Key>
+          <Property Name="city_ID" Type="int" Nullable="false" />
+          <Property Name="city_name" Type="varchar" MaxLength="20" />
+          <Property Name="cntryName" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="tblCompRegistration">
+          <Key>
+            <PropertyRef Name="cmp_ID" />
+          </Key>
+          <Property Name="cmp_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="cmp_Name" Type="varchar" MaxLength="20" />
+          <Property Name="cmp_CEO" Type="varchar" MaxLength="25" />
+          <Property Name="cmp_HRHead" Type="varchar" MaxLength="25" />
+          <Property Name="cmp_CEO_NIC" Type="varchar" MaxLength="15" />
+          <Property Name="cmp_Designation" Type="varchar" MaxLength="20" />
+          <Property Name="cmp_Website" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="cmp_NoOFOfc" Type="int" />
+          <Property Name="cmp_Phone" Type="varchar" MaxLength="12" />
+          <Property Name="cmp_OperatingSince" Type="varchar" MaxLength="30" />
+          <Property Name="cmp_Address" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="tblCountry">
+          <Key>
+            <PropertyRef Name="cntry_ID" />
+          </Key>
+          <Property Name="cntry_ID" Type="varchar" Nullable="false" MaxLength="20" />
+          <Property Name="cntry_name" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="tblFavList">
+          <Key>
+            <PropertyRef Name="fav_ID" />
+          </Key>
+          <Property Name="fav_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="catID" Type="int" />
+          <Property Name="logID" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblMailBox">
+          <Key>
+            <PropertyRef Name="mail_ID" />
+          </Key>
+          <Property Name="mail_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="subject" Type="varchar" MaxLength="50" />
+          <Property Name="body" Type="varchar(max)" />
+          <Property Name="recipient" Type="varchar" MaxLength="50" />
+          <Property Name="userID" Type="varchar" MaxLength="50" />
+          <Property Name="date" Type="varchar" MaxLength="20" />
+          <Property Name="time" Type="varchar" MaxLength="15" />
+          <Property Name="adid" Type="int" />
+        </EntityType>
+        <EntityType Name="tblPricing">
+          <Key>
+            <PropertyRef Name="pr_ID" />
+          </Key>
+          <Property Name="pr_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="pr_days" Type="int" />
+          <Property Name="pr_price" Type="int" />
+        </EntityType>
+        <EntityType Name="tblRole">
+          <Key>
+            <PropertyRef Name="role_ID" />
+          </Key>
+          <Property Name="role_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="role_name" Type="varchar" MaxLength="25" />
+        </EntityType>
+        <EntityType Name="tblTwtUser">
+          <Key>
+            <PropertyRef Name="twt_ID" />
+          </Key>
+          <Property Name="twt_ID" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="twt_Name" Type="varchar" MaxLength="50" />
+          <Property Name="twt_AccessToken" Type="varchar" MaxLength="50" />
+          <Property Name="twt_AccessSecret" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tblUser">
+          <Key>
+            <PropertyRef Name="log_ID" />
+          </Key>
+          <Property Name="log_ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="log_email" Type="varchar" MaxLength="30" />
+          <Property Name="log_pass" Type="varchar" MaxLength="10" />
+          <Property Name="roleID" Type="int" />
+          <Property Name="FirstName" Type="varchar" MaxLength="25" />
+          <Property Name="LastName" Type="varchar" MaxLength="25" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="Phone" Type="varchar" MaxLength="12" />
+          <Property Name="cityID" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'GrabIt.dbo.vw_AdCompleteDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="vw_AdCompleteDetails">
+          <Key>
+            <PropertyRef Name="cat_ID" />
+            <PropertyRef Name="pr_ID" />
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="cmp_ID" />
+            <PropertyRef Name="log_ID" />
+          </Key>
+          <Property Name="cat_ID" Type="int" Nullable="false" />
+          <Property Name="cat_Name" Type="varchar" MaxLength="50" />
+          <Property Name="cat_Image" Type="varchar" MaxLength="80" />
+          <Property Name="pr_ID" Type="int" Nullable="false" />
+          <Property Name="pr_days" Type="int" />
+          <Property Name="pr_price" Type="int" />
+          <Property Name="status" Type="varchar" MaxLength="50" />
+          <Property Name="cond" Type="varchar" MaxLength="50" />
+          <Property Name="quan" Type="varchar" MaxLength="50" />
+          <Property Name="ad_price" Type="varchar" MaxLength="50" />
+          <Property Name="ad_desc" Type="varchar(max)" />
+          <Property Name="ProName" Type="varchar" MaxLength="50" />
+          <Property Name="ad_ID" Type="int" Nullable="false" />
+          <Property Name="cmp_Name" Type="varchar" MaxLength="20" />
+          <Property Name="cmp_ID" Type="int" Nullable="false" />
+          <Property Name="log_ID" Type="int" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="25" />
+          <Property Name="LastName" Type="varchar" MaxLength="25" />
+          <Property Name="Phone" Type="varchar" MaxLength="12" />
+          <Property Name="log_email" Type="varchar" MaxLength="30" />
+          <Property Name="date" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'GrabIt.dbo.vw_fvtads' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="vw_fvtads">
+          <Key>
+            <PropertyRef Name="twt_ID" />
+            <PropertyRef Name="ad_ID" />
+          </Key>
+          <Property Name="twt_ID" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="ad_ID" Type="int" Nullable="false" />
+          <Property Name="ad_ProductName" Type="varchar" MaxLength="50" />
+          <Property Name="ad_desc" Type="varchar(max)" />
+          <Property Name="ad_price" Type="varchar" MaxLength="50" />
+          <Property Name="ad_quan" Type="varchar" MaxLength="50" />
+          <Property Name="catID" Type="int" />
+          <Property Name="ad_condition" Type="varchar" MaxLength="50" />
+          <Property Name="logID" Type="int" />
+          <Property Name="pr_id" Type="int" />
+          <Property Name="status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'GrabIt.dbo.vw_MailboxDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="vw_MailboxDetails">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="mail_ID" />
+            <PropertyRef Name="log_ID" />
+            <PropertyRef Name="twt_ID" />
+            <PropertyRef Name="cat_ID" />
+          </Key>
+          <Property Name="ad_ID" Type="int" Nullable="false" />
+          <Property Name="ad_ProductName" Type="varchar" MaxLength="50" />
+          <Property Name="ad_desc" Type="varchar(max)" />
+          <Property Name="ad_price" Type="varchar" MaxLength="50" />
+          <Property Name="ad_quan" Type="varchar" MaxLength="50" />
+          <Property Name="ad_condition" Type="varchar" MaxLength="50" />
+          <Property Name="status" Type="varchar" MaxLength="50" />
+          <Property Name="cat_Name" Type="varchar" MaxLength="50" />
+          <Property Name="mail_ID" Type="int" Nullable="false" />
+          <Property Name="subject" Type="varchar" MaxLength="50" />
+          <Property Name="body" Type="varchar(max)" />
+          <Property Name="recipient" Type="varchar" MaxLength="50" />
+          <Property Name="userID" Type="varchar" MaxLength="50" />
+          <Property Name="date" Type="varchar" MaxLength="20" />
+          <Property Name="time" Type="varchar" MaxLength="15" />
+          <Property Name="adid" Type="int" />
+          <Property Name="twt_Name" Type="varchar" MaxLength="50" />
+          <Property Name="FirstName" Type="varchar" MaxLength="25" />
+          <Property Name="LastName" Type="varchar" MaxLength="25" />
+          <Property Name="log_ID" Type="int" Nullable="false" />
+          <Property Name="twt_ID" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="cat_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'GrabIt.dbo.vw_SelectAdWithImage' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="vw_SelectAdWithImage">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="img_ID" />
+            <PropertyRef Name="pr_ID" />
+          </Key>
+          <Property Name="ad_ID" Type="int" Nullable="false" />
+          <Property Name="ad_ProductName" Type="varchar" MaxLength="50" />
+          <Property Name="ad_desc" Type="varchar(max)" />
+          <Property Name="ad_price" Type="varchar" MaxLength="50" />
+          <Property Name="ad_quan" Type="varchar" MaxLength="50" />
+          <Property Name="ad_condition" Type="varchar" MaxLength="50" />
+          <Property Name="logID" Type="int" />
+          <Property Name="img_ID" Type="int" Nullable="false" />
+          <Property Name="img_Name" Type="varchar" MaxLength="50" />
+          <Property Name="adID" Type="int" />
+          <Property Name="cat_Name" Type="varchar" MaxLength="50" />
+          <Property Name="catID" Type="int" />
+          <Property Name="pr_days" Type="int" />
+          <Property Name="pr_price" Type="int" />
+          <Property Name="status" Type="varchar" MaxLength="50" />
+          <Property Name="pr_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'GrabIt.dbo.vw_UserWithCompanies' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="vw_UserWithCompanies">
+          <Key>
+            <PropertyRef Name="cmp_ID" />
+            <PropertyRef Name="cmp_Website" />
+            <PropertyRef Name="log_ID" />
+            <PropertyRef Name="city_ID" />
+          </Key>
+          <Property Name="cmp_ID" Type="int" Nullable="false" />
+          <Property Name="cmp_Name" Type="varchar" MaxLength="20" />
+          <Property Name="cmp_CEO" Type="varchar" MaxLength="25" />
+          <Property Name="cmp_HRHead" Type="varchar" MaxLength="25" />
+          <Property Name="cmp_CEO_NIC" Type="varchar" MaxLength="15" />
+          <Property Name="cmp_Designation" Type="varchar" MaxLength="20" />
+          <Property Name="cmp_Website" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="cmp_NoOFOfc" Type="int" />
+          <Property Name="cmp_Phone" Type="varchar" MaxLength="12" />
+          <Property Name="cmp_OperatingSince" Type="varchar" MaxLength="30" />
+          <Property Name="cmp_Address" Type="varchar(max)" />
+          <Property Name="log_ID" Type="int" Nullable="false" />
+          <Property Name="log_email" Type="varchar" MaxLength="30" />
+          <Property Name="log_pass" Type="varchar" MaxLength="10" />
+          <Property Name="roleID" Type="int" />
+          <Property Name="FirstName" Type="varchar" MaxLength="25" />
+          <Property Name="LastName" Type="varchar" MaxLength="25" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="Phone" Type="varchar" MaxLength="12" />
+          <Property Name="cityID" Type="int" />
+          <Property Name="city_ID" Type="int" Nullable="false" />
+          <Property Name="city_name" Type="varchar" MaxLength="20" />
+          <Property Name="cntryName" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK_tblAdImages_tblAds">
+          <End Role="tblAds" Type="GrabItModel.Store.tblAds" Multiplicity="0..1" />
+          <End Role="tblAdImages" Type="GrabItModel.Store.tblAdImages" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAds">
+              <PropertyRef Name="ad_ID" />
+            </Principal>
+            <Dependent Role="tblAdImages">
+              <PropertyRef Name="adID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tbl_Category">
+          <End Role="tblCategory" Type="GrabItModel.Store.tblCategory" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.Store.tblAds" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCategory">
+              <PropertyRef Name="cat_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="catID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tblPricing">
+          <End Role="tblPricing" Type="GrabItModel.Store.tblPricing" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.Store.tblAds" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblPricing">
+              <PropertyRef Name="pr_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="pr_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tblUser">
+          <End Role="tblUser" Type="GrabItModel.Store.tblUser" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.Store.tblAds" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="log_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="logID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFavList_tblCategory">
+          <End Role="tblCategory" Type="GrabItModel.Store.tblCategory" Multiplicity="0..1" />
+          <End Role="tblFavList" Type="GrabItModel.Store.tblFavList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCategory">
+              <PropertyRef Name="cat_ID" />
+            </Principal>
+            <Dependent Role="tblFavList">
+              <PropertyRef Name="catID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFavList_tblTwtUser">
+          <End Role="tblTwtUser" Type="GrabItModel.Store.tblTwtUser" Multiplicity="0..1" />
+          <End Role="tblFavList" Type="GrabItModel.Store.tblFavList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblTwtUser">
+              <PropertyRef Name="twt_ID" />
+            </Principal>
+            <Dependent Role="tblFavList">
+              <PropertyRef Name="logID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblLogin_tblCity">
+          <End Role="tblCity" Type="GrabItModel.Store.tblCity" Multiplicity="0..1" />
+          <End Role="tblUser" Type="GrabItModel.Store.tblUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCity">
+              <PropertyRef Name="city_ID" />
+            </Principal>
+            <Dependent Role="tblUser">
+              <PropertyRef Name="cityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblLogin_tblRole">
+          <End Role="tblRole" Type="GrabItModel.Store.tblRole" Multiplicity="0..1" />
+          <End Role="tblUser" Type="GrabItModel.Store.tblUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblRole">
+              <PropertyRef Name="role_ID" />
+            </Principal>
+            <Dependent Role="tblUser">
+              <PropertyRef Name="roleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblMailBox_tblAds">
+          <End Role="tblAds" Type="GrabItModel.Store.tblAds" Multiplicity="0..1" />
+          <End Role="tblMailBox" Type="GrabItModel.Store.tblMailBox" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAds">
+              <PropertyRef Name="ad_ID" />
+            </Principal>
+            <Dependent Role="tblMailBox">
+              <PropertyRef Name="adid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblMailBox_tblTwtUser">
+          <End Role="tblTwtUser" Type="GrabItModel.Store.tblTwtUser" Multiplicity="0..1" />
+          <End Role="tblMailBox" Type="GrabItModel.Store.tblMailBox" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblTwtUser">
+              <PropertyRef Name="twt_ID" />
+            </Principal>
+            <Dependent Role="tblMailBox">
+              <PropertyRef Name="userID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_AdPost" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="proName" Type="varchar" Mode="In" />
+          <Parameter Name="desc" Type="varchar(max)" Mode="In" />
+          <Parameter Name="price" Type="varchar" Mode="In" />
+          <Parameter Name="quan" Type="varchar" Mode="In" />
+          <Parameter Name="cond" Type="varchar" Mode="In" />
+          <Parameter Name="catid" Type="int" Mode="In" />
+          <Parameter Name="logid" Type="int" Mode="In" />
+          <Parameter Name="prID" Type="int" Mode="In" />
+          <Parameter Name="im1" Type="varchar" Mode="In" />
+          <Parameter Name="im2" Type="varchar" Mode="In" />
+          <Parameter Name="im3" Type="varchar" Mode="In" />
+          <Parameter Name="adid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_CountBuyerQueries" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="logId" Type="int" Mode="In" />
+          <Parameter Name="subject" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_DeleteComp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="cmpID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_DeleteUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_RegisterSeller" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="email" Type="varchar" Mode="In" />
+          <Parameter Name="pass" Type="varchar" Mode="In" />
+          <Parameter Name="fname" Type="varchar" Mode="In" />
+          <Parameter Name="lname" Type="varchar" Mode="In" />
+          <Parameter Name="gender" Type="varchar" Mode="In" />
+          <Parameter Name="ph" Type="varchar" Mode="In" />
+          <Parameter Name="cId" Type="int" Mode="In" />
+          <Parameter Name="cmp" Type="varchar" Mode="In" />
+          <Parameter Name="ceo" Type="varchar" Mode="In" />
+          <Parameter Name="hr" Type="varchar" Mode="In" />
+          <Parameter Name="nic" Type="varchar" Mode="In" />
+          <Parameter Name="des" Type="varchar" Mode="In" />
+          <Parameter Name="web" Type="varchar" Mode="In" />
+          <Parameter Name="nof" Type="int" Mode="In" />
+          <Parameter Name="ph1" Type="varchar" Mode="In" />
+          <Parameter Name="operatingDate" Type="varchar" Mode="In" />
+          <Parameter Name="add" Type="varchar(max)" Mode="In" />
+          <Parameter Name="lID" Type="int" Mode="In" />
+          <Parameter Name="id" Type="int" Mode="In" />
+        </Function>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GrabItModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="GrabItEntities" p1:LazyLoadingEnabled="true">
+          <EntitySet Name="tblAdImages" EntityType="GrabItModel.tblAdImage" />
+          <EntitySet Name="tblAds" EntityType="GrabItModel.tblAd" />
+          <EntitySet Name="tblCategories" EntityType="GrabItModel.tblCategory" />
+          <EntitySet Name="tblCities" EntityType="GrabItModel.tblCity" />
+          <EntitySet Name="tblCompRegistrations" EntityType="GrabItModel.tblCompRegistration" />
+          <EntitySet Name="tblCountries" EntityType="GrabItModel.tblCountry" />
+          <EntitySet Name="tblFavLists" EntityType="GrabItModel.tblFavList" />
+          <EntitySet Name="tblPricings" EntityType="GrabItModel.tblPricing" />
+          <EntitySet Name="tblRoles" EntityType="GrabItModel.tblRole" />
+          <EntitySet Name="tblTwtUsers" EntityType="GrabItModel.tblTwtUser" />
+          <EntitySet Name="tblUsers" EntityType="GrabItModel.tblUser" />
+          <EntitySet Name="vw_AdCompleteDetails" EntityType="GrabItModel.vw_AdCompleteDetails" />
+          <EntitySet Name="vw_fvtads" EntityType="GrabItModel.vw_fvtads" />
+          <EntitySet Name="vw_SelectAdWithImage" EntityType="GrabItModel.vw_SelectAdWithImage" />
+          <EntitySet Name="vw_UserWithCompanies" EntityType="GrabItModel.vw_UserWithCompanies" />
+          <AssociationSet Name="FK_tblAdImages_tblAds" Association="GrabItModel.FK_tblAdImages_tblAds">
+            <End Role="tblAds" EntitySet="tblAds" />
+            <End Role="tblAdImages" EntitySet="tblAdImages" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tbl_Category" Association="GrabItModel.FK_tblAds_tbl_Category">
+            <End Role="tblCategory" EntitySet="tblCategories" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tblPricing" Association="GrabItModel.FK_tblAds_tblPricing">
+            <End Role="tblPricing" EntitySet="tblPricings" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblAds_tblUser" Association="GrabItModel.FK_tblAds_tblUser">
+            <End Role="tblUser" EntitySet="tblUsers" />
+            <End Role="tblAds" EntitySet="tblAds" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFavList_tblCategory" Association="GrabItModel.FK_tblFavList_tblCategory">
+            <End Role="tblCategory" EntitySet="tblCategories" />
+            <End Role="tblFavList" EntitySet="tblFavLists" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblLogin_tblCity" Association="GrabItModel.FK_tblLogin_tblCity">
+            <End Role="tblCity" EntitySet="tblCities" />
+            <End Role="tblUser" EntitySet="tblUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblFavList_tblTwtUser" Association="GrabItModel.FK_tblFavList_tblTwtUser">
+            <End Role="tblTwtUser" EntitySet="tblTwtUsers" />
+            <End Role="tblFavList" EntitySet="tblFavLists" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblLogin_tblRole" Association="GrabItModel.FK_tblLogin_tblRole">
+            <End Role="tblRole" EntitySet="tblRoles" />
+            <End Role="tblUser" EntitySet="tblUsers" />
+          </AssociationSet>
+          <FunctionImport Name="sp_AdPost">
+            <Parameter Name="proName" Mode="In" Type="String" />
+            <Parameter Name="desc" Mode="In" Type="String" />
+            <Parameter Name="price" Mode="In" Type="String" />
+            <Parameter Name="quan" Mode="In" Type="String" />
+            <Parameter Name="cond" Mode="In" Type="String" />
+            <Parameter Name="catid" Mode="In" Type="Int32" />
+            <Parameter Name="logid" Mode="In" Type="Int32" />
+            <Parameter Name="prID" Mode="In" Type="Int32" />
+            <Parameter Name="im1" Mode="In" Type="String" />
+            <Parameter Name="im2" Mode="In" Type="String" />
+            <Parameter Name="im3" Mode="In" Type="String" />
+            <Parameter Name="adid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_DeleteUser">
+          <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_RegisterSeller">
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="pass" Mode="In" Type="String" />
+            <Parameter Name="fname" Mode="In" Type="String" />
+            <Parameter Name="lname" Mode="In" Type="String" />
+            <Parameter Name="gender" Mode="In" Type="String" />
+            <Parameter Name="ph" Mode="In" Type="String" />
+            <Parameter Name="cId" Mode="In" Type="Int32" />
+            <Parameter Name="cmp" Mode="In" Type="String" />
+            <Parameter Name="ceo" Mode="In" Type="String" />
+            <Parameter Name="hr" Mode="In" Type="String" />
+            <Parameter Name="nic" Mode="In" Type="String" />
+            <Parameter Name="des" Mode="In" Type="String" />
+            <Parameter Name="web" Mode="In" Type="String" />
+            <Parameter Name="nof" Mode="In" Type="Int32" />
+            <Parameter Name="ph1" Mode="In" Type="String" />
+            <Parameter Name="operatingDate" Mode="In" Type="String" />
+            <Parameter Name="add" Mode="In" Type="String" />
+            <Parameter Name="lID" Mode="In" Type="Int32" />
+            <Parameter Name="id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="tblMailBoxes" EntityType="GrabItModel.tblMailBox" />
+          <AssociationSet Name="FK_tblMailBox_tblAds" Association="GrabItModel.FK_tblMailBox_tblAds">
+            <End Role="tblAd" EntitySet="tblAds" />
+            <End Role="tblMailBox" EntitySet="tblMailBoxes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblMailBox_tblTwtUser" Association="GrabItModel.FK_tblMailBox_tblTwtUser">
+            <End Role="tblTwtUser" EntitySet="tblTwtUsers" />
+            <End Role="tblMailBox" EntitySet="tblMailBoxes" />
+          </AssociationSet>
+          <FunctionImport Name="sp_CountBuyerQueries" ReturnType="Collection(Int32)">
+            <Parameter Name="logId" Mode="In" Type="Int32" />
+            <Parameter Name="subject" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="vw_MailboxDetails" EntityType="GrabItModel.vw_MailboxDetails" />
+          <FunctionImport Name="sp_DeleteComp">
+          <Parameter Name="cmpID" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <EntityType Name="tblAdImage">
+          <Key>
+            <PropertyRef Name="img_ID" />
+          </Key>
+          <Property Name="img_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="img_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="adID" Type="Int32" />
+          <NavigationProperty Name="tblAd" Relationship="GrabItModel.FK_tblAdImages_tblAds" FromRole="tblAdImages" ToRole="tblAds" />
+        </EntityType>
+        <EntityType Name="tblAd">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+          </Key>
+          <Property Name="ad_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="ad_ProductName" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_desc" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="ad_price" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_quan" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="catID" Type="Int32" />
+          <Property Name="ad_condition" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="logID" Type="Int32" />
+          <Property Name="pr_id" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="date" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblAdImages" Relationship="GrabItModel.FK_tblAdImages_tblAds" FromRole="tblAds" ToRole="tblAdImages" />
+          <NavigationProperty Name="tblCategory" Relationship="GrabItModel.FK_tblAds_tbl_Category" FromRole="tblAds" ToRole="tblCategory" />
+          <NavigationProperty Name="tblPricing" Relationship="GrabItModel.FK_tblAds_tblPricing" FromRole="tblAds" ToRole="tblPricing" />
+          <NavigationProperty Name="tblUser" Relationship="GrabItModel.FK_tblAds_tblUser" FromRole="tblAds" ToRole="tblUser" />
+          <NavigationProperty Name="tblMailBoxes" Relationship="GrabItModel.FK_tblMailBox_tblAds" FromRole="tblAd" ToRole="tblMailBox" />
+        </EntityType>
+        <EntityType Name="tblCategory">
+          <Key>
+            <PropertyRef Name="cat_ID" />
+          </Key>
+          <Property Name="cat_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="cat_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="cat_Image" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblAds" Relationship="GrabItModel.FK_tblAds_tbl_Category" FromRole="tblCategory" ToRole="tblAds" />
+          <NavigationProperty Name="tblFavLists" Relationship="GrabItModel.FK_tblFavList_tblCategory" FromRole="tblCategory" ToRole="tblFavList" />
+        </EntityType>
+        <EntityType Name="tblCity">
+          <Key>
+            <PropertyRef Name="city_ID" />
+          </Key>
+          <Property Name="city_ID" Type="Int32" Nullable="false" />
+          <Property Name="city_name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cntryName" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblUsers" Relationship="GrabItModel.FK_tblLogin_tblCity" FromRole="tblCity" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="tblCompRegistration">
+          <Key>
+            <PropertyRef Name="cmp_ID" />
+          </Key>
+          <Property Name="cmp_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="cmp_Name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_CEO" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_HRHead" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_CEO_NIC" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Designation" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Website" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_NoOFOfc" Type="Int32" />
+          <Property Name="cmp_Phone" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_OperatingSince" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Address" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="tblCountry">
+          <Key>
+            <PropertyRef Name="cntry_ID" />
+          </Key>
+          <Property Name="cntry_ID" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cntry_name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="tblFavList">
+          <Key>
+            <PropertyRef Name="fav_ID" />
+          </Key>
+          <Property Name="fav_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="catID" Type="Int32" />
+          <Property Name="logID" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblCategory" Relationship="GrabItModel.FK_tblFavList_tblCategory" FromRole="tblFavList" ToRole="tblCategory" />
+          <NavigationProperty Name="tblTwtUser" Relationship="GrabItModel.FK_tblFavList_tblTwtUser" FromRole="tblFavList" ToRole="tblTwtUser" />
+        </EntityType>
+        <EntityType Name="tblPricing">
+          <Key>
+            <PropertyRef Name="pr_ID" />
+          </Key>
+          <Property Name="pr_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="pr_days" Type="Int32" />
+          <Property Name="pr_price" Type="Int32" />
+          <NavigationProperty Name="tblAds" Relationship="GrabItModel.FK_tblAds_tblPricing" FromRole="tblPricing" ToRole="tblAds" />
+        </EntityType>
+        <EntityType Name="tblRole">
+          <Key>
+            <PropertyRef Name="role_ID" />
+          </Key>
+          <Property Name="role_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="role_name" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblUsers" Relationship="GrabItModel.FK_tblLogin_tblRole" FromRole="tblRole" ToRole="tblUser" />
+        </EntityType>
+        <EntityType Name="tblTwtUser">
+          <Key>
+            <PropertyRef Name="twt_ID" />
+          </Key>
+          <Property Name="twt_ID" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="twt_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="twt_AccessToken" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="twt_AccessSecret" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="tblFavLists" Relationship="GrabItModel.FK_tblFavList_tblTwtUser" FromRole="tblTwtUser" ToRole="tblFavList" />
+          <NavigationProperty Name="tblMailBoxes" Relationship="GrabItModel.FK_tblMailBox_tblTwtUser" FromRole="tblTwtUser" ToRole="tblMailBox" />
+        </EntityType>
+        <EntityType Name="tblUser">
+          <Key>
+            <PropertyRef Name="log_ID" />
+          </Key>
+          <Property Name="log_ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="log_email" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="log_pass" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="roleID" Type="Int32" />
+          <Property Name="FirstName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="LastName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="Phone" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="cityID" Type="Int32" />
+          <NavigationProperty Name="tblAds" Relationship="GrabItModel.FK_tblAds_tblUser" FromRole="tblUser" ToRole="tblAds" />
+          <NavigationProperty Name="tblCity" Relationship="GrabItModel.FK_tblLogin_tblCity" FromRole="tblUser" ToRole="tblCity" />
+          <NavigationProperty Name="tblRole" Relationship="GrabItModel.FK_tblLogin_tblRole" FromRole="tblUser" ToRole="tblRole" />
+        </EntityType>
+        <EntityType Name="vw_AdCompleteDetails">
+          <Key>
+            <PropertyRef Name="cat_ID" />
+            <PropertyRef Name="pr_ID" />
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="cmp_ID" />
+            <PropertyRef Name="log_ID" />
+          </Key>
+          <Property Name="cat_ID" Type="Int32" Nullable="false" />
+          <Property Name="cat_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="cat_Image" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="pr_ID" Type="Int32" Nullable="false" />
+          <Property Name="pr_days" Type="Int32" />
+          <Property Name="pr_price" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="cond" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="quan" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_price" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_desc" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="ProName" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_ID" Type="Int32" Nullable="false" />
+          <Property Name="cmp_Name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_ID" Type="Int32" Nullable="false" />
+          <Property Name="log_ID" Type="Int32" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="LastName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="Phone" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="log_email" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="date" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="vw_fvtads">
+          <Key>
+            <PropertyRef Name="twt_ID" />
+            <PropertyRef Name="ad_ID" />
+          </Key>
+          <Property Name="twt_ID" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_ID" Type="Int32" Nullable="false" />
+          <Property Name="ad_ProductName" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_desc" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="ad_price" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_quan" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="catID" Type="Int32" />
+          <Property Name="ad_condition" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="logID" Type="Int32" />
+          <Property Name="pr_id" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="vw_SelectAdWithImage">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="img_ID" />
+            <PropertyRef Name="pr_ID" />
+          </Key>
+          <Property Name="ad_ID" Type="Int32" Nullable="false" />
+          <Property Name="ad_ProductName" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_desc" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="ad_price" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_quan" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="ad_condition" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="logID" Type="Int32" />
+          <Property Name="img_ID" Type="Int32" Nullable="false" />
+          <Property Name="img_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="adID" Type="Int32" />
+          <Property Name="cat_Name" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="catID" Type="Int32" />
+          <Property Name="pr_days" Type="Int32" />
+          <Property Name="pr_price" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="pr_ID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="vw_UserWithCompanies">
+          <Key>
+            <PropertyRef Name="cmp_ID" />
+            <PropertyRef Name="cmp_Website" />
+            <PropertyRef Name="log_ID" />
+            <PropertyRef Name="city_ID" />
+          </Key>
+          <Property Name="cmp_ID" Type="Int32" Nullable="false" />
+          <Property Name="cmp_Name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_CEO" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_HRHead" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_CEO_NIC" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Designation" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Website" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_NoOFOfc" Type="Int32" />
+          <Property Name="cmp_Phone" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_OperatingSince" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="cmp_Address" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="log_ID" Type="Int32" Nullable="false" />
+          <Property Name="log_email" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="log_pass" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="roleID" Type="Int32" />
+          <Property Name="FirstName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="LastName" Type="String" MaxLength="25" Unicode="false" FixedLength="false" />
+          <Property Name="Gender" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="Phone" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="cityID" Type="Int32" />
+          <Property Name="city_ID" Type="Int32" Nullable="false" />
+          <Property Name="city_name" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="cntryName" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK_tblAdImages_tblAds">
+          <End Role="tblAds" Type="GrabItModel.tblAd" Multiplicity="0..1" />
+          <End Role="tblAdImages" Type="GrabItModel.tblAdImage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAds">
+              <PropertyRef Name="ad_ID" />
+            </Principal>
+            <Dependent Role="tblAdImages">
+              <PropertyRef Name="adID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tbl_Category">
+          <End Role="tblCategory" Type="GrabItModel.tblCategory" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.tblAd" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCategory">
+              <PropertyRef Name="cat_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="catID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tblPricing">
+          <End Role="tblPricing" Type="GrabItModel.tblPricing" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.tblAd" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblPricing">
+              <PropertyRef Name="pr_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="pr_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblAds_tblUser">
+          <End Role="tblUser" Type="GrabItModel.tblUser" Multiplicity="0..1" />
+          <End Role="tblAds" Type="GrabItModel.tblAd" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblUser">
+              <PropertyRef Name="log_ID" />
+            </Principal>
+            <Dependent Role="tblAds">
+              <PropertyRef Name="logID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFavList_tblCategory">
+          <End Role="tblCategory" Type="GrabItModel.tblCategory" Multiplicity="0..1" />
+          <End Role="tblFavList" Type="GrabItModel.tblFavList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCategory">
+              <PropertyRef Name="cat_ID" />
+            </Principal>
+            <Dependent Role="tblFavList">
+              <PropertyRef Name="catID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblLogin_tblCity">
+          <End Role="tblCity" Type="GrabItModel.tblCity" Multiplicity="0..1" />
+          <End Role="tblUser" Type="GrabItModel.tblUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblCity">
+              <PropertyRef Name="city_ID" />
+            </Principal>
+            <Dependent Role="tblUser">
+              <PropertyRef Name="cityID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblFavList_tblTwtUser">
+          <End Role="tblTwtUser" Type="GrabItModel.tblTwtUser" Multiplicity="0..1" />
+          <End Role="tblFavList" Type="GrabItModel.tblFavList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblTwtUser">
+              <PropertyRef Name="twt_ID" />
+            </Principal>
+            <Dependent Role="tblFavList">
+              <PropertyRef Name="logID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblLogin_tblRole">
+          <End Role="tblRole" Type="GrabItModel.tblRole" Multiplicity="0..1" />
+          <End Role="tblUser" Type="GrabItModel.tblUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblRole">
+              <PropertyRef Name="role_ID" />
+            </Principal>
+            <Dependent Role="tblUser">
+              <PropertyRef Name="roleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tblMailBox">
+          <Key>
+            <PropertyRef Name="mail_ID" />
+          </Key>
+          <Property Type="Int32" Name="mail_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="subject" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="body" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="recipient" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="userID" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="date" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="time" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="adid" />
+          <NavigationProperty Name="tblAd" Relationship="GrabItModel.FK_tblMailBox_tblAds" FromRole="tblMailBox" ToRole="tblAd" />
+          <NavigationProperty Name="tblTwtUser" Relationship="GrabItModel.FK_tblMailBox_tblTwtUser" FromRole="tblMailBox" ToRole="tblTwtUser" />
+        </EntityType>
+        <Association Name="FK_tblMailBox_tblAds">
+          <End Type="GrabItModel.tblAd" Role="tblAd" Multiplicity="0..1" />
+          <End Type="GrabItModel.tblMailBox" Role="tblMailBox" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblAd">
+              <PropertyRef Name="ad_ID" />
+            </Principal>
+            <Dependent Role="tblMailBox">
+              <PropertyRef Name="adid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblMailBox_tblTwtUser">
+          <End Type="GrabItModel.tblTwtUser" Role="tblTwtUser" Multiplicity="0..1" />
+          <End Type="GrabItModel.tblMailBox" Role="tblMailBox" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblTwtUser">
+              <PropertyRef Name="twt_ID" />
+            </Principal>
+            <Dependent Role="tblMailBox">
+              <PropertyRef Name="userID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vw_MailboxDetails">
+          <Key>
+            <PropertyRef Name="ad_ID" />
+            <PropertyRef Name="mail_ID" />
+            <PropertyRef Name="log_ID" />
+            <PropertyRef Name="twt_ID" />
+            <PropertyRef Name="cat_ID" />
+          </Key>
+          <Property Type="Int32" Name="ad_ID" Nullable="false" />
+          <Property Type="String" Name="ad_ProductName" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ad_desc" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ad_price" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ad_quan" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ad_condition" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="status" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="cat_Name" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="mail_ID" Nullable="false" />
+          <Property Type="String" Name="subject" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="body" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="recipient" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="userID" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="date" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="time" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="adid" />
+          <Property Type="String" Name="twt_Name" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FirstName" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LastName" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="log_ID" Nullable="false" />
+          <Property Type="String" Name="twt_ID" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="cat_ID" Nullable="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GrabItModelStoreContainer" CdmEntityContainer="GrabItEntities">
+          <EntitySetMapping Name="tblAdImages">
+            <EntityTypeMapping TypeName="GrabItModel.tblAdImage">
+              <MappingFragment StoreEntitySet="tblAdImages">
+                <ScalarProperty Name="img_ID" ColumnName="img_ID" />
+                <ScalarProperty Name="img_Name" ColumnName="img_Name" />
+                <ScalarProperty Name="adID" ColumnName="adID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblAds">
+            <EntityTypeMapping TypeName="GrabItModel.tblAd">
+              <MappingFragment StoreEntitySet="tblAds">
+                <ScalarProperty Name="ad_ID" ColumnName="ad_ID" />
+                <ScalarProperty Name="ad_ProductName" ColumnName="ad_ProductName" />
+                <ScalarProperty Name="ad_desc" ColumnName="ad_desc" />
+                <ScalarProperty Name="ad_price" ColumnName="ad_price" />
+                <ScalarProperty Name="ad_quan" ColumnName="ad_quan" />
+                <ScalarProperty Name="catID" ColumnName="catID" />
+                <ScalarProperty Name="ad_condition" ColumnName="ad_condition" />
+                <ScalarProperty Name="logID" ColumnName="logID" />
+                <ScalarProperty Name="pr_id" ColumnName="pr_id" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="date" ColumnName="date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCategories">
+            <EntityTypeMapping TypeName="GrabItModel.tblCategory">
+              <MappingFragment StoreEntitySet="tblCategory">
+                <ScalarProperty Name="cat_ID" ColumnName="cat_ID" />
+                <ScalarProperty Name="cat_Name" ColumnName="cat_Name" />
+                <ScalarProperty Name="cat_Image" ColumnName="cat_Image" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCities">
+            <EntityTypeMapping TypeName="GrabItModel.tblCity">
+              <MappingFragment StoreEntitySet="tblCity">
+                <ScalarProperty Name="city_ID" ColumnName="city_ID" />
+                <ScalarProperty Name="city_name" ColumnName="city_name" />
+                <ScalarProperty Name="cntryName" ColumnName="cntryName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCompRegistrations">
+            <EntityTypeMapping TypeName="GrabItModel.tblCompRegistration">
+              <MappingFragment StoreEntitySet="tblCompRegistration">
+                <ScalarProperty Name="cmp_ID" ColumnName="cmp_ID" />
+                <ScalarProperty Name="cmp_Name" ColumnName="cmp_Name" />
+                <ScalarProperty Name="cmp_CEO" ColumnName="cmp_CEO" />
+                <ScalarProperty Name="cmp_HRHead" ColumnName="cmp_HRHead" />
+                <ScalarProperty Name="cmp_CEO_NIC" ColumnName="cmp_CEO_NIC" />
+                <ScalarProperty Name="cmp_Designation" ColumnName="cmp_Designation" />
+                <ScalarProperty Name="cmp_Website" ColumnName="cmp_Website" />
+                <ScalarProperty Name="cmp_NoOFOfc" ColumnName="cmp_NoOFOfc" />
+                <ScalarProperty Name="cmp_Phone" ColumnName="cmp_Phone" />
+                <ScalarProperty Name="cmp_OperatingSince" ColumnName="cmp_OperatingSince" />
+                <ScalarProperty Name="cmp_Address" ColumnName="cmp_Address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblCountries">
+            <EntityTypeMapping TypeName="GrabItModel.tblCountry">
+              <MappingFragment StoreEntitySet="tblCountry">
+                <ScalarProperty Name="cntry_ID" ColumnName="cntry_ID" />
+                <ScalarProperty Name="cntry_name" ColumnName="cntry_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblFavLists">
+            <EntityTypeMapping TypeName="GrabItModel.tblFavList">
+              <MappingFragment StoreEntitySet="tblFavList">
+                <ScalarProperty Name="fav_ID" ColumnName="fav_ID" />
+                <ScalarProperty Name="catID" ColumnName="catID" />
+                <ScalarProperty Name="logID" ColumnName="logID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblPricings">
+            <EntityTypeMapping TypeName="GrabItModel.tblPricing">
+              <MappingFragment StoreEntitySet="tblPricing">
+                <ScalarProperty Name="pr_ID" ColumnName="pr_ID" />
+                <ScalarProperty Name="pr_days" ColumnName="pr_days" />
+                <ScalarProperty Name="pr_price" ColumnName="pr_price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblRoles">
+            <EntityTypeMapping TypeName="GrabItModel.tblRole">
+              <MappingFragment StoreEntitySet="tblRole">
+                <ScalarProperty Name="role_ID" ColumnName="role_ID" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblTwtUsers">
+            <EntityTypeMapping TypeName="GrabItModel.tblTwtUser">
+              <MappingFragment StoreEntitySet="tblTwtUser">
+                <ScalarProperty Name="twt_ID" ColumnName="twt_ID" />
+                <ScalarProperty Name="twt_Name" ColumnName="twt_Name" />
+                <ScalarProperty Name="twt_AccessToken" ColumnName="twt_AccessToken" />
+                <ScalarProperty Name="twt_AccessSecret" ColumnName="twt_AccessSecret" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblUsers">
+            <EntityTypeMapping TypeName="GrabItModel.tblUser">
+              <MappingFragment StoreEntitySet="tblUser">
+                <ScalarProperty Name="log_ID" ColumnName="log_ID" />
+                <ScalarProperty Name="log_email" ColumnName="log_email" />
+                <ScalarProperty Name="log_pass" ColumnName="log_pass" />
+                <ScalarProperty Name="roleID" ColumnName="roleID" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="cityID" ColumnName="cityID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_AdCompleteDetails">
+            <EntityTypeMapping TypeName="GrabItModel.vw_AdCompleteDetails">
+              <MappingFragment StoreEntitySet="vw_AdCompleteDetails">
+                <ScalarProperty Name="cat_ID" ColumnName="cat_ID" />
+                <ScalarProperty Name="cat_Name" ColumnName="cat_Name" />
+                <ScalarProperty Name="cat_Image" ColumnName="cat_Image" />
+                <ScalarProperty Name="pr_ID" ColumnName="pr_ID" />
+                <ScalarProperty Name="pr_days" ColumnName="pr_days" />
+                <ScalarProperty Name="pr_price" ColumnName="pr_price" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="cond" ColumnName="cond" />
+                <ScalarProperty Name="quan" ColumnName="quan" />
+                <ScalarProperty Name="ad_price" ColumnName="ad_price" />
+                <ScalarProperty Name="ad_desc" ColumnName="ad_desc" />
+                <ScalarProperty Name="ProName" ColumnName="ProName" />
+                <ScalarProperty Name="ad_ID" ColumnName="ad_ID" />
+                <ScalarProperty Name="cmp_Name" ColumnName="cmp_Name" />
+                <ScalarProperty Name="cmp_ID" ColumnName="cmp_ID" />
+                <ScalarProperty Name="log_ID" ColumnName="log_ID" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="log_email" ColumnName="log_email" />
+                <ScalarProperty Name="date" ColumnName="date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_fvtads">
+            <EntityTypeMapping TypeName="GrabItModel.vw_fvtads">
+              <MappingFragment StoreEntitySet="vw_fvtads">
+                <ScalarProperty Name="twt_ID" ColumnName="twt_ID" />
+                <ScalarProperty Name="ad_ID" ColumnName="ad_ID" />
+                <ScalarProperty Name="ad_ProductName" ColumnName="ad_ProductName" />
+                <ScalarProperty Name="ad_desc" ColumnName="ad_desc" />
+                <ScalarProperty Name="ad_price" ColumnName="ad_price" />
+                <ScalarProperty Name="ad_quan" ColumnName="ad_quan" />
+                <ScalarProperty Name="catID" ColumnName="catID" />
+                <ScalarProperty Name="ad_condition" ColumnName="ad_condition" />
+                <ScalarProperty Name="logID" ColumnName="logID" />
+                <ScalarProperty Name="pr_id" ColumnName="pr_id" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_SelectAdWithImage">
+            <EntityTypeMapping TypeName="GrabItModel.vw_SelectAdWithImage">
+              <MappingFragment StoreEntitySet="vw_SelectAdWithImage">
+                <ScalarProperty Name="ad_ID" ColumnName="ad_ID" />
+                <ScalarProperty Name="ad_ProductName" ColumnName="ad_ProductName" />
+                <ScalarProperty Name="ad_desc" ColumnName="ad_desc" />
+                <ScalarProperty Name="ad_price" ColumnName="ad_price" />
+                <ScalarProperty Name="ad_quan" ColumnName="ad_quan" />
+                <ScalarProperty Name="ad_condition" ColumnName="ad_condition" />
+                <ScalarProperty Name="logID" ColumnName="logID" />
+                <ScalarProperty Name="img_ID" ColumnName="img_ID" />
+                <ScalarProperty Name="img_Name" ColumnName="img_Name" />
+                <ScalarProperty Name="adID" ColumnName="adID" />
+                <ScalarProperty Name="cat_Name" ColumnName="cat_Name" />
+                <ScalarProperty Name="catID" ColumnName="catID" />
+                <ScalarProperty Name="pr_days" ColumnName="pr_days" />
+                <ScalarProperty Name="pr_price" ColumnName="pr_price" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="pr_ID" ColumnName="pr_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_UserWithCompanies">
+            <EntityTypeMapping TypeName="GrabItModel.vw_UserWithCompanies">
+              <MappingFragment StoreEntitySet="vw_UserWithCompanies">
+                <ScalarProperty Name="cmp_ID" ColumnName="cmp_ID" />
+                <ScalarProperty Name="cmp_Name" ColumnName="cmp_Name" />
+                <ScalarProperty Name="cmp_CEO" ColumnName="cmp_CEO" />
+                <ScalarProperty Name="cmp_HRHead" ColumnName="cmp_HRHead" />
+                <ScalarProperty Name="cmp_CEO_NIC" ColumnName="cmp_CEO_NIC" />
+                <ScalarProperty Name="cmp_Designation" ColumnName="cmp_Designation" />
+                <ScalarProperty Name="cmp_Website" ColumnName="cmp_Website" />
+                <ScalarProperty Name="cmp_NoOFOfc" ColumnName="cmp_NoOFOfc" />
+                <ScalarProperty Name="cmp_Phone" ColumnName="cmp_Phone" />
+                <ScalarProperty Name="cmp_OperatingSince" ColumnName="cmp_OperatingSince" />
+                <ScalarProperty Name="cmp_Address" ColumnName="cmp_Address" />
+                <ScalarProperty Name="log_ID" ColumnName="log_ID" />
+                <ScalarProperty Name="log_email" ColumnName="log_email" />
+                <ScalarProperty Name="log_pass" ColumnName="log_pass" />
+                <ScalarProperty Name="roleID" ColumnName="roleID" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="cityID" ColumnName="cityID" />
+                <ScalarProperty Name="city_ID" ColumnName="city_ID" />
+                <ScalarProperty Name="city_name" ColumnName="city_name" />
+                <ScalarProperty Name="cntryName" ColumnName="cntryName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_AdPost" FunctionName="GrabItModel.Store.sp_AdPost" />
+          <FunctionImportMapping FunctionImportName="sp_DeleteUser" FunctionName="GrabItModel.Store.sp_DeleteUser" />
+          <FunctionImportMapping FunctionImportName="sp_RegisterSeller" FunctionName="GrabItModel.Store.sp_RegisterSeller" />
+          <EntitySetMapping Name="tblMailBoxes">
+            <EntityTypeMapping TypeName="GrabItModel.tblMailBox">
+              <MappingFragment StoreEntitySet="tblMailBox">
+                <ScalarProperty Name="adid" ColumnName="adid" />
+                <ScalarProperty Name="time" ColumnName="time" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="userID" ColumnName="userID" />
+                <ScalarProperty Name="recipient" ColumnName="recipient" />
+                <ScalarProperty Name="body" ColumnName="body" />
+                <ScalarProperty Name="subject" ColumnName="subject" />
+                <ScalarProperty Name="mail_ID" ColumnName="mail_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_CountBuyerQueries" FunctionName="GrabItModel.Store.sp_CountBuyerQueries" />
+          <EntitySetMapping Name="vw_MailboxDetails">
+            <EntityTypeMapping TypeName="GrabItModel.vw_MailboxDetails">
+              <MappingFragment StoreEntitySet="vw_MailboxDetails">
+                <ScalarProperty Name="cat_ID" ColumnName="cat_ID" />
+                <ScalarProperty Name="twt_ID" ColumnName="twt_ID" />
+                <ScalarProperty Name="log_ID" ColumnName="log_ID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="twt_Name" ColumnName="twt_Name" />
+                <ScalarProperty Name="adid" ColumnName="adid" />
+                <ScalarProperty Name="time" ColumnName="time" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="userID" ColumnName="userID" />
+                <ScalarProperty Name="recipient" ColumnName="recipient" />
+                <ScalarProperty Name="body" ColumnName="body" />
+                <ScalarProperty Name="subject" ColumnName="subject" />
+                <ScalarProperty Name="mail_ID" ColumnName="mail_ID" />
+                <ScalarProperty Name="cat_Name" ColumnName="cat_Name" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="ad_condition" ColumnName="ad_condition" />
+                <ScalarProperty Name="ad_quan" ColumnName="ad_quan" />
+                <ScalarProperty Name="ad_price" ColumnName="ad_price" />
+                <ScalarProperty Name="ad_desc" ColumnName="ad_desc" />
+                <ScalarProperty Name="ad_ProductName" ColumnName="ad_ProductName" />
+                <ScalarProperty Name="ad_ID" ColumnName="ad_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_DeleteComp" FunctionName="GrabItModel.Store.sp_DeleteComp" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
