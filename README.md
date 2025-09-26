@@ -45,33 +45,32 @@ Run the script located in /database/grabIT_schema.sql to create tables and sampl
 
 Update your Web.config connection string:
 
-xml
-Copy code
 <connectionStrings>
   <add name="DefaultConnection"
        connectionString="Server=YOUR_SERVER;Database=GrabIT;User Id=USERNAME;Password=PASSWORD;"
        providerName="System.Data.SqlClient" />
 </connectionStrings>
+    
 4. Run the Project
 Press F5 in Visual Studio to launch the project in your browser.
 
-📷 Screenshots
+## 📷 Screenshots
 Availables in Snapshots directory
 
 
 
-📄 Documentation
+## 📄 Documentation
 Full documentation can be found in the /Docs folder.
 Includes the original project report and design details from 2016.
 
-⚠️ Notes
+## ⚠️ Notes
 This project was built in 2016 as part of a university coursework.
 
 It may not follow modern coding practices.
 
 Twitter API setup may require a valid API key/secret.
 
-📜 License
+## 📜 License
 This project is published under the MIT License.
 Feel free to use it for learning or reference purposes.
 
