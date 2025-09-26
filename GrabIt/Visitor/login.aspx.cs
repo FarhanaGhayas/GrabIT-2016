@@ -63,26 +63,7 @@ namespace GrabIt.Visitor
         protected void btnloginwithTwitter_Click(object sender, EventArgs e)
         {
 
-            /***** 
-             * This application will be able to:
-                    Read Tweets from your timeline.
-                    See who you follow, and follow new people.
-                    Update your profile.
-                    Post Tweets for you.
-             *****/
-            // oauth application keys
-            //var oauth_token = "2316681709-rktIyTgsQ5BmBUdbPMT1CjHL82sdmkYDvGUKKre";
-            //var oauth_token_secret = "cPkUFXTVzAJoberh4Ipm42sBuYRU0USA2qmgzj0cblnIe";
-            //var oauth_consumer_key = "9CpFOYlg2SOudEZkoczC2bUgI";
-            //var oauth_consumer_secret = "izbCE8CsjWVZJrxFHSotU2HhzeJSYlKrAeL6e01FUtGtvOhKzR";
-            //credent = new TwitterCredentials(oauth_consumer_key, oauth_consumer_secret);
-
-           
-            //// Go to the URL so that Twitter authenticates the user and gives him a PIN code
-            //var url = CredentialsCreator.GetAuthorizationURL(credent);
-
-            //// This line is an example, on how to make the user go on the URL
-            //Process.Start(url);
+         
 
             OAuthHelper oauthhelper = new OAuthHelper();
             string requestToken = oauthhelper.GetRequestToken();
