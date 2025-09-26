@@ -1,4 +1,4 @@
-# grabIT (2015)
+# GrabIT (2016)
 
 grabIT is a university project developed in 2016 using **ASP.NET (C#)**, **Angular** and **Microsoft SQL Server**.  
 It’s a shopping website that integrates with **Twitter trends** to recommend products based on trending topics and user preferences.
